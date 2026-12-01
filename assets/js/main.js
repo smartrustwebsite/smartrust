@@ -28,12 +28,21 @@
   const mobileNavToggleBtn = document.querySelector(".mobile-nav-toggle");
 
   function mobileNavToogle() {
-    document.querySelector("body").classList.toggle("mobile-nav-active");
-    mobileNavToggleBtn.classList.toggle("bi-list");
-    mobileNavToggleBtn.classList.toggle("bi-x");
+    const body = document.querySelector("body");
+    const isActive = body.classList.toggle("mobile-nav-active");
+    const icon = mobileNavToggleBtn.querySelector("i") || mobileNavToggleBtn;
+    icon.classList.toggle("bi-list", !isActive);
+    icon.classList.toggle("bi-x", isActive);
+    mobileNavToggleBtn.setAttribute("aria-expanded", String(isActive));
   }
   if (mobileNavToggleBtn) {
     mobileNavToggleBtn.addEventListener("click", mobileNavToogle);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && document.querySelector(".mobile-nav-active")) {
+        mobileNavToogle();
+        mobileNavToggleBtn.focus();
+      }
+    });
   }
 
   /**
@@ -83,12 +92,15 @@
   /**
    * Animation on scroll function and init
    */
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   function aosInit() {
     AOS.init({
       duration: 600,
       easing: "ease-in-out",
       once: true,
       mirror: false,
+      disable: prefersReducedMotion,
     });
   }
   window.addEventListener("load", aosInit);
@@ -108,9 +120,11 @@
   /**
    * Frequently Asked Questions Toggle
    */
-  document.querySelectorAll(".faq-item h3, .faq-item .faq-toggle").forEach((faqItem) => {
-    faqItem.addEventListener("click", () => {
-      faqItem.parentNode.classList.toggle("faq-active");
+  document.querySelectorAll(".faq-item .faq-trigger").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      const faqItem = trigger.closest(".faq-item");
+      const isExpanded = faqItem.classList.toggle("faq-active");
+      trigger.setAttribute("aria-expanded", String(isExpanded));
     });
   });
 
@@ -156,11 +170,35 @@
   function initSwiper() {
     document.querySelectorAll(".init-swiper").forEach(function (swiperElement) {
       let config = JSON.parse(swiperElement.querySelector(".swiper-config").innerHTML.trim());
+      if (prefersReducedMotion && config.autoplay) {
+        config.autoplay = false;
+      }
 
-      if (swiperElement.classList.contains("swiper-tab")) {
-        initSwiperWithCustomPagination(swiperElement, config);
-      } else {
-        new Swiper(swiperElement, config);
+      const swiperInstance = new Swiper(swiperElement, config);
+      const toggleBtn = swiperElement.parentElement.querySelector(".carousel-toggle-btn");
+      if (toggleBtn && swiperInstance.autoplay) {
+        let isPaused = prefersReducedMotion;
+        const syncToggleLabel = () => {
+          const icon = toggleBtn.querySelector("i");
+          const label = toggleBtn.querySelector("span");
+          toggleBtn.setAttribute("aria-pressed", String(isPaused));
+          if (icon) {
+            icon.className = isPaused ? "bi bi-play-fill" : "bi bi-pause-fill";
+          }
+          if (label) {
+            label.textContent = isPaused ? "Resume" : "Pause";
+          }
+        };
+        syncToggleLabel();
+        toggleBtn.addEventListener("click", () => {
+          isPaused = !isPaused;
+          if (isPaused) {
+            swiperInstance.autoplay.stop();
+          } else {
+            swiperInstance.autoplay.start();
+          }
+          syncToggleLabel();
+        });
       }
     });
   }
@@ -215,16 +253,32 @@
     whatsappForm.addEventListener("submit", function (e) {
       e.preventDefault();
 
-      let name = this.querySelector('input[name="name"]').value;
-      let email = this.querySelector('input[name="email"]').value;
-      let subject = this.querySelector('input[name="subject"]').value;
-      let message = this.querySelector('textarea[name="message"]').value;
-      let whatsappNumber = "6282210886200"; // Ganti dengan nomor WhatsApp Anda
+      const statusEl = this.querySelector("#whatsapp-form-status");
+      const name = this.querySelector('input[name="name"]').value.trim();
+      const email = this.querySelector('input[name="email"]').value.trim();
+      const subject = this.querySelector('input[name="subject"]').value.trim();
+      const message = this.querySelector('textarea[name="message"]').value.trim();
 
-      let whatsappMessage = `Name: ${name}%0AEmail: ${email}%0ASubject: ${subject}%0A%0A${message}`;
-      let whatsappURL = `https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${whatsappMessage}`;
+      if (!name || !message) {
+        if (statusEl) {
+          statusEl.textContent = "Please fill in your name and message before sending.";
+          statusEl.className = "form-feedback is-error";
+        }
+        return;
+      }
 
-      window.open(whatsappURL, "_blank");
+      const whatsappNumber = "6282210886200";
+      const lines = [`Name: ${name}`];
+      if (email) lines.push(`Email: ${email}`);
+      if (subject) lines.push(`Subject: ${subject}`);
+      lines.push("", message);
+
+      const whatsappURL = `https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${encodeURIComponent(lines.join("\n"))}`;
+      if (statusEl) {
+        statusEl.textContent = "Opening WhatsApp with your message...";
+        statusEl.className = "form-feedback is-success";
+      }
+      window.open(whatsappURL, "_blank", "noopener,noreferrer");
     });
   }
 })();

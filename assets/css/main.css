@@ -20,21 +20,23 @@
 /* Global Colors - The following color variables are used throughout the website. Updating them here will change the color scheme of the entire website */
 :root {
   --background-color: #ffffff; /* Background color for the entire website, including individual sections */
-  --default-color: #444444; /* Default color used for the majority of the text content across the entire website */
-  --heading-color: #012970; /* Color for headings, subheadings and title throughout the website */
-  --accent-color: #4154f1; /* Accent color that represents your brand on the website. It's used for buttons, links, and other elements that need to stand out */
+  --default-color: #334155; /* Default color used for the majority of the text content across the entire website */
+  --heading-color: #002957; /* SMARTRUST primary brand navy extracted from official logo */
+  --accent-color: #14539a; /* Corporate blue accent paired with brand navy (7.68:1 WCAG AA contrast) */
   --surface-color: #ffffff; /* The surface color is used as a background of boxed elements within sections, such as cards, icon boxes, or other elements that require a visual separation from the global background. */
   --contrast-color: #ffffff; /* Contrast color for text, ensuring readability against backgrounds of accent, heading, or default colors. */
+  --muted-color: #526071; /* Secondary slate text (6.42:1 on white, 5.98:1 on tint) */
+  --tint-surface: #f5f7fa; /* Subtle cool neutral section background */
 }
 
 /* Nav Menu Colors - The following color variables are used specifically for the navigation menu. They are separate from the global colors to allow for more customization options */
 :root {
-  --nav-color: #012970; /* The default color of the main navmenu links */
-  --nav-hover-color: #4154f1; /* Applied to main navmenu links when they are hovered over or active */
+  --nav-color: #002957; /* The default color of the main navmenu links */
+  --nav-hover-color: #14539a; /* Applied to main navmenu links when they are hovered over or active */
   --nav-mobile-background-color: #ffffff; /* Used as the background color for mobile navigation menu */
   --nav-dropdown-background-color: #ffffff; /* Used as the background color for dropdown items that appear when hovering over primary navigation items */
-  --nav-dropdown-color: #212529; /* Used for navigation links of the dropdown items in the navigation menu. */
-  --nav-dropdown-hover-color: #4154f1; /* Similar to --nav-hover-color, this color is applied to dropdown navigation links when they are hovered over. */
+  --nav-dropdown-color: #002957; /* Used for navigation links of the dropdown items in the navigation menu. */
+  --nav-dropdown-hover-color: #14539a; /* Similar to --nav-hover-color, this color is applied to dropdown navigation links when they are hovered over. */
 }
 
 /* Color Presets - These classes override global colors when applied to any section or element, providing reuse of the sam color scheme. */
@@ -73,8 +75,61 @@ a {
 }
 
 a:hover {
-  color: color-mix(in srgb, var(--accent-color), transparent 25%);
+  color: var(--heading-color);
   text-decoration: none;
+}
+
+a[href],
+button:not(:disabled),
+summary,
+select:not(:disabled),
+label[for],
+[role="button"]:not([aria-disabled="true"]) {
+  cursor: pointer;
+}
+
+button:disabled,
+select:disabled,
+input:disabled,
+textarea:disabled {
+  cursor: not-allowed;
+}
+
+:where(a[href], button, input, textarea, select, [tabindex="0"]):focus-visible {
+  outline: 3px solid var(--accent-color);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 10000;
+  background: var(--heading-color);
+  color: var(--contrast-color);
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+  color: var(--contrast-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 h1,
@@ -106,8 +161,15 @@ h6 {
 }
 
 .header .logo img {
-  max-height: 50px;
+  max-height: 44px;
+  width: auto;
   margin-right: 8px;
+}
+
+@media (max-width: 640px) {
+  .header .logo img {
+    max-height: 36px;
+  }
 }
 
 .header .logo h1 {
@@ -282,10 +344,23 @@ h6 {
   .mobile-nav-toggle {
     color: var(--nav-color);
     font-size: 28px;
-    line-height: 0;
-    margin-right: 10px;
+    line-height: 1;
+    margin-right: 4px;
+    padding: 8px;
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
     cursor: pointer;
-    transition: color 0.3s;
+    transition: color 0.3s, background-color 0.2s;
+  }
+
+  .mobile-nav-toggle:hover {
+    background-color: rgba(0, 41, 87, 0.06);
   }
 
   .navmenu {
@@ -774,8 +849,12 @@ section,
 
 .hero .btn-get-started:hover {
   color: var(--contrast-color);
-  background: color-mix(in srgb, var(--accent-color), transparent 15%);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1);
+  background: var(--heading-color);
+  box-shadow: 0 8px 24px rgba(0, 41, 87, 0.2);
+}
+
+.hero .btn-get-started:active {
+  transform: translateY(1px);
 }
 
 .hero .btn-get-started:hover i {
@@ -806,7 +885,7 @@ section,
 }
 
 .hero .animated {
-  animation: up-down 2s ease-in-out infinite alternate-reverse both;
+  animation: none;
 }
 
 @media (max-width: 640px) {
@@ -846,11 +925,13 @@ section,
   padding: 40px;
 }
 
-.about .content h3 {
+.about .content h3,
+.about .content .about-eyebrow {
   font-size: 14px;
   font-weight: 700;
   color: var(--accent-color);
   text-transform: uppercase;
+  margin-bottom: 8px;
 }
 
 .about .content h2 {
@@ -1017,28 +1098,30 @@ section,
 --------------------------------------------------------------*/
 .services .service-item {
   background-color: var(--surface-color);
-  box-shadow: 0px 0 30px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 6px 24px rgba(0, 41, 87, 0.06);
   height: 100%;
-  padding: 60px 30px;
+  padding: 44px 30px;
   text-align: center;
-  transition: 0.3s;
-  border-radius: 5px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+  border-radius: 10px;
 }
 
 .services .service-item .icon {
-  font-size: 36px;
-  padding: 20px 20px;
-  border-radius: 4px;
+  font-size: 34px;
+  padding: 18px;
+  border-radius: 10px;
   position: relative;
-  margin-bottom: 25px;
+  margin-bottom: 22px;
   display: inline-block;
   line-height: 0;
-  transition: 0.3s;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .services .service-item h3 {
   font-size: 24px;
   font-weight: 700;
+  margin-bottom: 20px;
 }
 
 .services .service-item .read-more {
@@ -1056,149 +1139,127 @@ section,
   font-size: 18px;
 }
 
+.services .service-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(0, 41, 87, 0.1);
+}
+
+/* Accounting Service — Ocean Blue (5.93:1 WCAG AA on white) */
 .services .service-item.item-cyan {
-  border-bottom: 3px solid #0dcaf0;
+  border-bottom: 4px solid #0369a1;
 }
 
 .services .service-item.item-cyan .icon {
-  color: #0dcaf0;
-  background: rgba(13, 202, 240, 0.1);
+  color: #0369a1;
+  background: rgba(3, 105, 161, 0.1);
 }
 
-.services .service-item.item-cyan .read-more {
-  color: #0dcaf0;
+.services .service-item.item-cyan .service-list i {
+  color: #0369a1;
 }
 
 .services .service-item.item-cyan:hover {
-  background: #0dcaf0;
+  background: #f0f9ff;
+  border-color: rgba(3, 105, 161, 0.35);
+  border-bottom-color: #0369a1;
 }
 
+.services .service-item.item-cyan:hover .icon {
+  background: #0369a1;
+  color: #ffffff;
+}
+
+/* Tax Service — Warm Corporate Orange (5.18:1 WCAG AA on white) */
 .services .service-item.item-orange {
-  border-bottom: 3px solid #fd7e14;
+  border-bottom: 4px solid #c2410c;
 }
 
 .services .service-item.item-orange .icon {
-  color: #fd7e14;
-  background: rgba(253, 126, 20, 0.1);
+  color: #c2410c;
+  background: rgba(194, 65, 12, 0.1);
 }
 
-.services .service-item.item-orange .read-more {
-  color: #fd7e14;
+.services .service-item.item-orange .service-list i {
+  color: #c2410c;
 }
 
 .services .service-item.item-orange:hover {
-  background: #fd7e14;
+  background: #fff7ed;
+  border-color: rgba(194, 65, 12, 0.35);
+  border-bottom-color: #c2410c;
 }
 
+.services .service-item.item-orange:hover .icon {
+  background: #c2410c;
+  color: #ffffff;
+}
+
+/* Audit Service — Deep Emerald Teal (5.47:1 WCAG AA on white) */
 .services .service-item.item-teal {
-  border-bottom: 3px solid #20c997;
+  border-bottom: 4px solid #0f766e;
 }
 
 .services .service-item.item-teal .icon {
-  color: #20c997;
-  background: rgba(32, 201, 151, 0.1);
+  color: #0f766e;
+  background: rgba(15, 118, 110, 0.1);
 }
 
-.services .service-item.item-teal .read-more {
-  color: #20c997;
+.services .service-item.item-teal .service-list i {
+  color: #0f766e;
 }
 
 .services .service-item.item-teal:hover {
-  background: #20c997;
+  background: #f0fdfa;
+  border-color: rgba(15, 118, 110, 0.35);
+  border-bottom-color: #0f766e;
 }
 
-.services .service-item.item-red {
-  border-bottom: 3px solid #df1529;
-}
-
-.services .service-item.item-red .icon {
-  color: #df1529;
-  background: rgba(223, 21, 4, 0.1);
-}
-
-.services .service-item.item-red .read-more {
-  color: #df1529;
-}
-
-.services .service-item.item-red:hover {
-  background: #df1529;
-}
-
-.services .service-item.item-indigo {
-  border-bottom: 3px solid #6610f2;
-}
-
-.services .service-item.item-indigo .icon {
-  color: #6610f2;
-  background: rgba(102, 16, 242, 0.1);
-}
-
-.services .service-item.item-indigo .read-more {
-  color: #6610f2;
-}
-
-.services .service-item.item-indigo:hover {
-  background: #6610f2;
-}
-
-.services .service-item.item-pink {
-  border-bottom: 3px solid #f3268c;
-}
-
-.services .service-item.item-pink .icon {
-  color: #f3268c;
-  background: rgba(243, 38, 140, 0.1);
-}
-
-.services .service-item.item-pink .read-more {
-  color: #f3268c;
-}
-
-.services .service-item.item-pink:hover {
-  background: #f3268c;
-}
-
-.services .service-item:hover h3,
-.services .service-item:hover p,
-.services .service-item:hover .read-more {
-  color: #fff;
-}
-
-.services .service-item:hover .icon {
-  background: #fff;
+.services .service-item.item-teal:hover .icon {
+  background: #0f766e;
+  color: #ffffff;
 }
 
 .services .service-list-group {
   margin-bottom: 20px;
+  text-align: left;
+}
+
+.services .service-list-group:last-child {
+  margin-bottom: 0;
 }
 
 .services .service-subtitle {
-  font-size: 16px;
+  font-family: var(--default-font);
+  font-size: 15px;
   font-weight: 700;
-  color: #012970; /* Main dark blue color */
+  color: var(--heading-color);
   margin-bottom: 10px;
-  padding-bottom: 5px;
-  border-bottom: 2px solid #eee;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .services .service-list {
   padding: 0;
+  margin: 0;
   list-style: none;
   text-align: left;
-  font-size: 15px;
+  font-size: 14.5px;
 }
 
 .services .service-list li {
   padding-bottom: 8px;
   display: flex;
   align-items: flex-start;
+  line-height: 1.45;
+  color: var(--default-color);
 }
 
 .services .service-list i {
-  color: #4154f1; /* Main accent color */
+  color: var(--accent-color);
   margin-right: 8px;
   font-size: 16px;
-  line-height: 1.2;
+  line-height: 1.3;
+  flex-shrink: 0;
 }
 
 /*--------------------------------------------------------------
@@ -1279,23 +1340,40 @@ section,
 }
 
 .faq .faq-container .faq-item h3 {
+  font-family: var(--default-font);
   font-weight: 600;
   font-size: 16px;
   line-height: 24px;
-  margin: 0 30px 0 0;
+  margin: 0;
   transition: 0.3s;
-  cursor: pointer;
+}
+
+.faq .faq-container .faq-item .faq-trigger {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 4px 36px 4px 0;
+  text-align: left;
+  color: var(--heading-color);
+  font-family: var(--default-font);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.5;
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  position: relative;
+  min-height: 44px;
+  transition: color 0.25s ease;
+}
+
+.faq .faq-container .faq-item .faq-trigger:hover {
+  color: var(--accent-color);
 }
 
 .faq .faq-container .faq-item h3 .num {
   color: var(--accent-color);
   padding-right: 5px;
-}
-
-.faq .faq-container .faq-item h3:hover {
-  color: var(--accent-color);
 }
 
 .faq .faq-container .faq-item .faq-content {
@@ -1309,23 +1387,22 @@ section,
 .faq .faq-container .faq-item .faq-content p {
   margin-bottom: 0;
   overflow: hidden;
+  color: var(--default-color);
+  line-height: 1.65;
 }
 
 .faq .faq-container .faq-item .faq-toggle {
   position: absolute;
-  top: 20px;
-  right: 20px;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
   font-size: 16px;
-  line-height: 0;
-  transition: 0.3s;
-  cursor: pointer;
+  line-height: 1;
+  transition: transform 0.25s ease, color 0.25s ease;
+  pointer-events: none;
 }
 
-.faq .faq-container .faq-item .faq-toggle:hover {
-  color: var(--accent-color);
-}
-
-.faq .faq-container .faq-active h3 {
+.faq .faq-container .faq-active .faq-trigger {
   color: var(--accent-color);
 }
 
@@ -1337,7 +1414,7 @@ section,
 }
 
 .faq .faq-container .faq-active .faq-toggle {
-  transform: rotate(90deg);
+  transform: translateY(-50%) rotate(90deg);
   color: var(--accent-color);
 }
 
@@ -1354,7 +1431,12 @@ section,
 --------------------------------------------------------------*/
 .clients .swiper-slide img {
   transition: 0.3s;
-  opacity: 0.5;
+  opacity: 0.65;
+  height: 52px;
+  width: auto;
+  object-fit: contain;
+  margin: 0 auto;
+  display: block;
 }
 
 .clients .swiper-slide img:hover {
@@ -1379,6 +1461,35 @@ section,
 
 .clients .swiper-pagination .swiper-pagination-bullet-active {
   background-color: var(--accent-color);
+}
+
+.clients .clients-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.clients .carousel-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--tint-surface);
+  color: var(--heading-color);
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 6px 14px;
+  min-height: 36px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.clients .carousel-toggle-btn:hover {
+  background: var(--heading-color);
+  border-color: var(--heading-color);
+  color: var(--contrast-color);
 }
 
 /*--------------------------------------------------------------
@@ -1414,30 +1525,60 @@ section,
 /*--------------------------------------------------------------
 # Contact Form Styling
 --------------------------------------------------------------*/
+#whatsapp-form .form-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--heading-color);
+  margin-bottom: 6px;
+}
+
 #whatsapp-form .form-control {
   padding: 12px 15px;
-  border-radius: 4px;
+  border-radius: 6px;
   box-shadow: none;
   font-size: 14px;
-  border: 1px solid #ced4da;
+  color: var(--default-color);
+  border: 1px solid #cbd5e1;
 }
 
 #whatsapp-form .form-control:focus {
-  border-color: #4154f1;
-  box-shadow: 0 0 0 0.2rem rgba(65, 84, 241, 0.25);
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 0.2rem rgba(20, 83, 154, 0.2);
 }
 
 #whatsapp-form button[type="submit"] {
-  background: #4154f1;
+  background: var(--accent-color);
   border: 0;
-  padding: 12px 30px;
-  color: #fff;
-  transition: 0.4s;
-  border-radius: 4px;
+  padding: 12px 32px;
+  min-height: 46px;
+  color: var(--contrast-color);
+  font-weight: 600;
+  transition: background-color 0.25s ease, transform 0.15s ease;
+  border-radius: 6px;
 }
 
 #whatsapp-form button[type="submit"]:hover {
-  background: #5969f3;
+  background: var(--heading-color);
+}
+
+#whatsapp-form button[type="submit"]:active {
+  transform: translateY(1px);
+}
+
+#whatsapp-form .form-feedback {
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  min-height: 22px;
+}
+
+#whatsapp-form .form-feedback.is-success {
+  color: #0f766e;
+}
+
+#whatsapp-form .form-feedback.is-error {
+  color: #b91c1c;
 }
 
 /*--------------------------------------------------------------
@@ -1509,90 +1650,222 @@ section,
 # Comment Form Section
 --------------------------------------------------------------*/
 /*--------------------------------------------------------------
-# About Us Page Layout (Revisi)
+# About Us Page Layout (SMARTRUST Brand Edition)
 --------------------------------------------------------------*/
-/*--------------------------------------------------------------
-# About Us Page Layout (Sesuai Tema Utama)
---------------------------------------------------------------*/
+.about-us-page .header {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
 .about-us-page .page-title {
-  color: #000000;
-  /* Ganti 'about.jpg' dengan gambar latar belakang Anda jika perlu */
-  background: linear-gradient(rgba(244, 244, 244, 0.6), rgba(249, 249, 249, 0.6)); /* url("../img/about.jpg") center center no-repeat;*/
-  background-size: cover;
-  padding: 100px 0 0 0;
+  color: #ffffff;
+  background: linear-gradient(135deg, #002957 0%, #0d3b6e 100%);
+  padding: 112px 0 48px 0;
+  border-bottom: 4px solid var(--accent-color);
 }
 
 .about-us-page .page-title .heading {
-  padding: 40px 0;
+  padding: 28px 0 16px 0;
 }
 
-.about-us-page .page-title h1.page-title-heading {
-  font-size: 48px;
+.about-us-page .page-title .page-eyebrow {
+  display: inline-block;
+  font-family: var(--default-font);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #cbd5e1;
+  margin-bottom: 10px;
+}
+
+.about-us-page .page-title h1 {
+  font-size: clamp(2rem, 4vw, 2.75rem);
   font-weight: 700;
   color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.about-us-page .page-title p {
+  color: #e2e8f0;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  max-width: 640px;
+  margin: 0 auto;
 }
 
 .about-content-box {
   background: #ffffff;
-  padding: 30px;
-  border-radius: 8px;
+  padding: 36px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
   height: 100%;
-  box-shadow: 0 0 30px rgba(1, 41, 112, 0.08);
-  transition: 0.3s;
+  box-shadow: 0 6px 24px rgba(0, 41, 87, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .about-content-box:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 4px 30px rgba(1, 41, 112, 0.12);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0, 41, 87, 0.1);
 }
 
+.about-content-box--vision {
+  background: var(--tint-surface);
+  border-color: #cbd5e1;
+}
+
+.about-content-box h2,
 .about-content-box h3 {
   font-size: 24px;
   font-weight: 700;
-  color: var(--accent-color); /* Menggunakan warna utama dari tema */
-  margin-bottom: 15px;
-  text-transform: uppercase;
+  color: var(--heading-color);
+  margin-bottom: 18px;
   position: relative;
-  padding-bottom: 10px;
+  padding-bottom: 12px;
 }
 
-/* Garis bawah untuk judul section */
+.about-content-box h2::after,
 .about-content-box h3::after {
   content: "";
   position: absolute;
   display: block;
-  width: 50px;
+  width: 44px;
   height: 3px;
   background: var(--accent-color);
   left: 0;
   bottom: 0;
 }
 
-.about-content-box p {
-  line-height: 1.7;
-  color: var(--default-color);
-  text-align: justify;
+.about-content-box h4 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--heading-color);
+  margin-bottom: 14px;
+  line-height: 1.35;
 }
 
-/* Styled list for Vision, Mission, etc. */
+.about-content-box .lead-statement {
+  font-family: var(--default-font);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--heading-color);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.about-content-box p {
+  line-height: 1.75;
+  color: var(--default-color);
+  text-align: left;
+}
+
+.about-content-box .vision-statement {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--heading-color);
+  font-weight: 500;
+  margin: 0;
+}
+
+/* Styled list for Mission */
 .styled-list {
   padding: 0;
   list-style: none;
-  margin-top: 15px;
+  margin: 0;
 }
 
 .styled-list li {
   display: flex;
   align-items: flex-start;
-  padding-bottom: 12px;
+  padding-bottom: 14px;
   text-align: left;
+  line-height: 1.7;
+  color: var(--default-color);
+}
+
+.styled-list li:last-child {
+  padding-bottom: 0;
 }
 
 .styled-list i {
-  font-size: 20px;
-  margin-right: 10px;
+  font-size: 18px;
+  margin-right: 12px;
+  margin-top: 3px;
   color: var(--accent-color);
   line-height: 1;
+  flex-shrink: 0;
+}
+
+/* Leadership / President Director Section */
+.company-owner {
+  background-color: var(--tint-surface);
+  padding: 64px 0;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.leadership-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid var(--heading-color);
+  border-radius: 10px;
+  padding: 40px 44px;
+  box-shadow: 0 8px 28px rgba(0, 41, 87, 0.07);
+}
+
+.leadership-header {
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.leadership-eyebrow {
+  display: inline-block;
+  font-family: var(--default-font);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  margin-bottom: 6px;
+}
+
+.leadership-name {
+  color: var(--heading-color);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 700;
+  margin: 0 0 4px 0;
+}
+
+.leadership-role {
+  color: var(--muted-color);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.leadership-card .owner-bio p {
+  color: var(--default-color);
+  line-height: 1.8;
+  font-size: 0.98rem;
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+.leadership-card .owner-bio p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 767px) {
+  .about-content-box {
+    padding: 24px;
+  }
+
+  .leadership-card {
+    padding: 28px 24px;
+  }
 }
 .founder-img {
   width: 100%;

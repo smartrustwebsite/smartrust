@@ -4,19 +4,80 @@
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>SMARTRUST - Tentang Kami</title>
-    <meta content="SMARTRUST adalah konsultan akuntansi dan pajak terpercaya di Indonesia. Kami menyediakan solusi keuangan untuk membantu bisnis Anda berkembang." name="description">
-    <meta content="konsultan pajak, konsultan akuntansi, jasa keuangan, laporan keuangan, spt tahunan, smartrust, smarttrust, smartrust.id" name="keywords">
-    <meta content="SMARTRUST" name="author">
+    <meta content="SMARTRUST adalah konsultan akuntansi dan pajak terpercaya di Indonesia. Kami menyediakan solusi keuangan untuk membantu bisnis Anda berkembang." name="description" />
+    <meta content="konsultan pajak, konsultan akuntansi, jasa keuangan, laporan keuangan, spt tahunan, smartrust, smarttrust, smartrust.id" name="keywords" />
+    <meta content="SMARTRUST" name="author" />
+    <link rel="canonical" href="https://www.smartrust.id/about-us.html" />
+
+    <!-- Open Graph / Social Share -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SMARTRUST" />
+    <meta property="og:url" content="https://www.smartrust.id/about-us.html" />
+    <meta property="og:title" content="SMARTRUST - Tentang Kami" />
+    <meta property="og:description" content="SMARTRUST adalah konsultan akuntansi dan pajak terpercaya di Indonesia. Kenali profil perusahaan, visi, misi, dan pimpinan SMARTRUST." />
+    <meta property="og:image" content="https://www.smartrust.id/assets/img/about.jpg" />
+    <meta property="og:image:width" content="768" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:locale" content="id_ID" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SMARTRUST - Tentang Kami" />
+    <meta name="twitter:description" content="SMARTRUST adalah konsultan akuntansi dan pajak terpercaya di Indonesia. Kenali profil perusahaan, visi, misi, dan pimpinan SMARTRUST." />
+    <meta name="twitter:image" content="https://www.smartrust.id/assets/img/about.jpg" />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "AboutPage",
+            "@id": "https://www.smartrust.id/about-us.html#webpage",
+            "url": "https://www.smartrust.id/about-us.html",
+            "name": "SMARTRUST - Tentang Kami",
+            "isPartOf": {
+              "@id": "https://www.smartrust.id/#website"
+            },
+            "about": {
+              "@type": "AccountingService",
+              "@id": "https://www.smartrust.id/#organization",
+              "name": "SMARTRUST",
+              "legalName": "PT Sentra Andalan Makmur",
+              "url": "https://www.smartrust.id/",
+              "logo": "https://www.smartrust.id/assets/img/logo.png",
+              "founder": {
+                "@type": "Person",
+                "name": "Ham Young Bae",
+                "jobTitle": "President Director"
+              }
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://www.smartrust.id/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "About Us",
+                "item": "https://www.smartrust.id/about-us.html"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
 
     <link href="assets/img/favicon.png" rel="icon" />
     <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon" />
 
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Nunito:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
     <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
     <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet" />
@@ -28,33 +89,39 @@
   </head>
 
   <body class="about-us-page">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
     <header id="header" class="header d-flex align-items-center fixed-top">
       <div class="container-fluid container-xl position-relative d-flex align-items-center">
         <a href="index.html" class="logo d-flex align-items-center me-auto">
-          <img src="assets/img/logo.png" alt="" />
+          <img src="assets/img/logo.png" alt="SMARTRUST Accounting and Tax Consulting" width="669" height="139" />
         </a>
 
-        <nav id="navmenu" class="navmenu">
+        <nav id="navmenu" class="navmenu" aria-label="Primary">
           <ul>
             <li><a href="index.html">Home</a></li>
-            <li><a href="about-us.html" class="active">About</a></li>
+            <li><a href="about-us.html" class="active" aria-current="page">About Us</a></li>
             <li><a href="index.html#services">Services</a></li>
             <li><a href="index.html#contact">Contact</a></li>
+            <li><a href="https://smartrust.infinityfreeapp.com/clients.php">Smartrust CMS</a></li>
           </ul>
-          <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+          <button type="button" class="mobile-nav-toggle d-xl-none" aria-label="Toggle navigation menu" aria-expanded="false">
+            <i class="bi bi-list" aria-hidden="true"></i>
+          </button>
         </nav>
       </div>
     </header>
 
-    <main class="main">
+    <main id="main-content" class="main" tabindex="-1">
       <!-- Page Title -->
       <div class="page-title">
         <div class="heading">
           <div class="container">
             <div class="row d-flex justify-content-center text-center">
               <div class="col-lg-8">
-                <h1>ABOUT US</h1>
-                <p class="mb-0">Get to know us better. Discover how we can become a trusted partner for your business growth</p>
+                <span class="page-eyebrow">PT Sentra Andalan Makmur</span>
+                <h1>About Us</h1>
+                <p class="mb-0">Get to know us better. Discover how we can become a trusted partner for your business growth.</p>
               </div>
             </div>
           </div>
@@ -64,15 +131,15 @@
       <section id="company-history" class="company-history section">
         <div class="container">
           <div class="row justify-content-center gy-4">
-            <div class="col-lg-10" data-aos="fade-up" data-aos-delay="200">
+            <div class="col-lg-10" data-aos="fade-up" data-aos-delay="100">
               <div class="about-content-box">
-                <h3>ABOUT COMPANY</h3>
-                <h5>SMARTRUST is a Professional Service Company that provides Consultation & Advisory services in the Financial Field including Taxation and Accounting.</h5>
+                <h2>About Company</h2>
+                <p class="lead-statement">SMARTRUST is a Professional Service Company that provides Consultation &amp; Advisory services in the Financial Field including Taxation and Accounting.</p>
                 <p>
                   SMARTRUST is here to provide solutions for your business, both domestic and foreign investors, to maximize technology in your business activities, so you can capture greater
                   opportunities and minimize risks, especially financial problems.
                 </p>
-                <p>
+                <p class="mb-0">
                   SMARTRUST was established in August 2022 in Indonesia, has served and helped many businesses from inside and outside Indonesia. We have professional team members from several
                   backgrounds who are united in the same vision and mission that can make your business better.
                 </p>
@@ -85,21 +152,21 @@
       <section id="vision-mission" class="vision-mission section pt-0">
         <div class="container">
           <div class="row justify-content-center gy-4">
-            <div class="col-lg-5" data-aos="fade-up" data-aos-delay="300">
-              <div class="about-content-box">
-                <h3>Our Vision</h3>
-                <ul class="styled-list">
-                  <li><i class="bi bi-check-circle-fill"></i> Become a trusted financial consulting company in developing business both domestic and international.</li>
-                </ul>
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="150">
+              <div class="about-content-box about-content-box--vision">
+                <h2>Our Vision</h2>
+                <p class="vision-statement">
+                  To become a trusted accounting, tax, and business consulting firm that supports business growth in both domestic and international markets.
+                </p>
               </div>
             </div>
-            <div class="col-lg-5" data-aos="fade-up" data-aos-delay="400">
+            <div class="col-lg-6" data-aos="fade-up" data-aos-delay="250">
               <div class="about-content-box">
-                <h3>Our Mission</h3>
+                <h2>Our Mission</h2>
                 <ul class="styled-list">
-                  <li><i class="bi bi-check-circle-fill"></i> Providing accounting and tax consulting services by professionals who are competent in their fields.</li>
-                  <li><i class="bi bi-check-circle-fill"></i> Build good relationships and networks with clients, teams and partners.</li>
-                  <li><i class="bi bi-check-circle-fill"></i> Creating a conducive work environment and providing work-life balance based on the principle of family.</li>
+                  <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>To provide professional accounting and tax consulting services through a team of competent and experienced professionals.</span></li>
+                  <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>To foster strong and lasting relationships with clients, colleagues, and business partners through trust, integrity, and collaboration.</span></li>
+                  <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>To create a supportive and conducive working environment that promotes work-life balance and embraces a family-oriented culture.</span></li>
                 </ul>
               </div>
             </div>
@@ -107,28 +174,33 @@
         </div>
       </section>
 
-      <section id="company-owner" class="company-owner section" style="background-color: #f8f9fa; padding: 60px 0;">
-  <div class="container" data-aos="fade-up">
-    <div class="row justify-content-center">
-      <div class="col-lg-10" data-aos="fade-up" data-aos-delay="100">
-        <div class="p-4 p-md-5 bg-white shadow-sm style-card d-flex flex-column justify-content-center" style="border-radius: 12px; border-left: 5px solid #004aad;">
-          <span class="text-uppercase fw-bold text-primary small tracking-wider" style="letter-spacing: 1px;">Our Leadership</span>
-          <h2 class="fw-bold mt-2 mb-1" style="color: #012970; font-size: 2.2rem;">Ham Young Bae</h2>
-          <p class="text-muted fw-semibold mb-4" style="font-size: 1.1rem;">PRESIDENT DIRECTOR</p>
-          <div class="owner-bio" style="color: #444444; line-height: 1.8; text-align: justify; font-size: 0.95rem;">
-            <p class="mb-3">
-              Starting his career as part of the Lotte Shopping Co., Ltd Head Office for approximately 34 years, from staff level to Director of Finance Department, and finally he was trusted to become CFO Southeast Asia. He finished his education in the Master Degree of Accounting Program at Hanyang University, South Korea.
-            </p>
-            <p class="mb-0">
-              In August 2022, He was confident to establish SMARTRUST. It comes with professional, reliable, responsible team and has in-depth experience in financial matters including accounting and tax which can help your business in making accurate, transparent and accountable financial reports, as well as providing solutions for company tax planning in accordance with regulations. So that your company can minimize risks and make better decisions to strengthen your business.
-            </p>
+      <section id="company-owner" class="company-owner section">
+        <div class="container" data-aos="fade-up">
+          <div class="row justify-content-center">
+            <div class="col-lg-10" data-aos="fade-up" data-aos-delay="100">
+              <div class="leadership-card">
+                <div class="leadership-header">
+                  <span class="leadership-eyebrow">Our Leadership</span>
+                  <h2 class="leadership-name">Ham Young Bae</h2>
+                  <p class="leadership-role">President Director</p>
+                </div>
+                <div class="owner-bio">
+                  <p>
+                    HAM YOUNG BAE is the President Director of SMARTRUST, an accounting, tax, and business consulting firm.
+                  </p>
+                  <p>
+                    He brings 34 years of experience in finance, accounting, tax, and corporate management at Lotte Shopping Co., Ltd., where he served as Head of the Finance Department at headquarters and as Chief Financial Officer (CFO) for Southeast Asia. He holds a Master's degree in Accounting from Hanyang University.
+                  </p>
+                  <p>
+                    In August 2022, he founded SMARTRUST, bringing together a team of experienced professionals in accounting, taxation, and business consulting. The firm provides accurate and transparent financial reporting, strategic tax planning in compliance with applicable regulations, and practical advisory services that help clients manage risk, make informed decisions, and achieve sustainable growth.
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
-          
+      </section>
+
       <!-- Our Partners Section -->
       <section id="our-partners" class="our-partners section">
         <div class="container" data-aos="fade-up">
@@ -141,23 +213,23 @@
 
           <div class="row gy-4 justify-content-center">
             <!-- Partner 1 -->
-<div class="col-lg-5" data-aos="fade-up" data-aos-delay="200">
-  <div class="about-content-box text-center h-100">
-    <h4>Danny Setiawan, SE, CPA, BKP</h4>
-    <p class="text-justify">
-      Experienced as a Manager Audit at KPMG & Deloitte and now become a CEO of PT Sentra Solusi Sejahtera or better known as Trusvation which also operates in the financial consulting sector. He has been registered as a level B consultant with permit number KEP-35/SJ/PPPK/2024.
-    </p>
-  </div>
-</div>
-<!-- Partner 2 -->
-<div class="col-lg-5" data-aos="fade-up" data-aos-delay="300">
-  <div class="about-content-box text-center h-100">
-    <h4>Anggie Yugananto SE.Ak., M. Ak., CPMA, CPA, Asean CPA, CBV, FMVA, FTIP, CACP, CSRS</h4>
-    <p class="text-justify">
-      Yugananto Public Accounting Firm is a licensed public accounting firm providing professional and independent services in audit, accounting, taxation, and management consulting, as authorized by the Ministry of Finance Decree No. 61/MK/SK/2025.
-    </p>
-  </div>
-</div>
+            <div class="col-lg-5" data-aos="fade-up" data-aos-delay="150">
+              <div class="about-content-box h-100">
+                <h3>Danny Setiawan, SE, CPA, BKP</h3>
+                <p class="mb-0">
+                  Experienced as a Manager Audit at KPMG &amp; Deloitte and now become a CEO of PT Sentra Solusi Sejahtera or better known as Trusvation which also operates in the financial consulting sector. He has been registered as a level B consultant with permit number KEP-35/SJ/PPPK/2024.
+                </p>
+              </div>
+            </div>
+            <!-- Partner 2 -->
+            <div class="col-lg-5" data-aos="fade-up" data-aos-delay="250">
+              <div class="about-content-box h-100">
+                <h3>Anggie Yugananto SE.Ak., M. Ak., CPMA, CPA, Asean CPA, CBV, FMVA, FTIP, CACP, CSRS</h3>
+                <p class="mb-0">
+                  Yugananto Public Accounting Firm is a licensed public accounting firm providing professional and independent services in audit, accounting, taxation, and management consulting, as authorized by the Ministry of Finance Decree No. 61/MK/SK/2025.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -173,7 +245,7 @@
             </a>
             <div class="footer-contact pt-3">
               <p>Jalan Sandong Karang Tengah,</p>
-  <p>Pondok Pucung, Tangerang Banten 15159</p>
+              <p>Pondok Pucung, Tangerang Banten 15159</p>
               <p class="mt-3"><strong>Phone:</strong> <span>+62 822 1088 6200</span></p>
               <p><strong>Email:</strong> <span>ptsentraandalanmakmur@gmail.com</span></p>
             </div>
@@ -182,18 +254,18 @@
           <div class="col-lg-2 col-md-3 footer-links">
             <h4>Useful Links</h4>
             <ul>
-              <li><i class="bi bi-chevron-right"></i> <a href="index.html">Home</a></li>
-              <li><i class="bi bi-chevron-right"></i> <a href="about-us.html">About us</a></li>
-              <li><i class="bi bi-chevron-right"></i> <a href="index.html#services">Services</a></li>
+              <li><i class="bi bi-chevron-right" aria-hidden="true"></i> <a href="index.html">Home</a></li>
+              <li><i class="bi bi-chevron-right" aria-hidden="true"></i> <a href="about-us.html">About Us</a></li>
+              <li><i class="bi bi-chevron-right" aria-hidden="true"></i> <a href="index.html#services">Services</a></li>
             </ul>
           </div>
 
           <div class="col-lg-2 col-md-3 footer-links">
             <h4>Our Services</h4>
             <ul>
-              <li><i class="bi bi-chevron-right"></i> <a href="#">Accounting</a></li>
-              <li><i class="bi bi-chevron-right"></i> <a href="#">Tax</a></li>
-              <li><i class="bi bi-chevron-right"></i> <a href="#">Audit</a></li>
+              <li><i class="bi bi-chevron-right" aria-hidden="true"></i> <a href="index.html#services">Accounting</a></li>
+              <li><i class="bi bi-chevron-right" aria-hidden="true"></i> <a href="index.html#services">Tax</a></li>
+              <li><i class="bi bi-chevron-right" aria-hidden="true"></i> <a href="index.html#services">Audit</a></li>
             </ul>
           </div>
 
@@ -201,10 +273,8 @@
             <h4>Follow Us</h4>
             <p>Stay updated with the latest financial insights and company news. Connect with us on our social media channels.</p>
             <div class="social-links d-flex">
-              <a href=""><i class="bi bi-twitter-x"></i></a>
-              <a href=""><i class="bi bi-facebook"></i></a>
-              <a href="https://www.instagram.com/smartrust_/"><i class="bi bi-instagram"></i></a>
-              <a href=""><i class="bi bi-linkedin"></i></a>
+              <a href="https://www.instagram.com/smartrust_/" target="_blank" rel="noopener noreferrer" aria-label="SMARTRUST Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+              <a href="https://www.linkedin.com/company/pt-sentra-andalan-makmur" target="_blank" rel="noopener noreferrer" aria-label="SMARTRUST LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
             </div>
           </div>
         </div>
@@ -215,7 +285,7 @@
       </div>
     </footer>
 
-    <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+    <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center" aria-label="Back to top"><i class="bi bi-arrow-up-short" aria-hidden="true"></i></a>
 
     <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
     <script src="assets/vendor/aos/aos.js"></script>
